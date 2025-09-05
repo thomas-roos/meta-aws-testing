@@ -1,0 +1,23 @@
+---
+RecipeFormatVersion: "2020-01-25"
+ComponentName: "com.example.IoTReceiver"
+ComponentVersion: "1.0.0"
+ComponentType: "aws.greengrass.generic"
+ComponentDescription: "IoT Core receiver component"
+ComponentPublisher: "Example Publisher"
+ComponentConfiguration:
+  DefaultConfiguration:
+    accessControl:
+      aws.greengrass.ipc.mqttproxy:
+        "com.example.IoTReceiver:mqttproxy:1":
+          policyDescription: "Allows subscribing to IoT Core"
+          operations:
+            - "aws.greengrass#SubscribeToIoTCore"
+          resources:
+            - "iot/messages"
+Manifests:
+  - Platform:
+      os: linux
+      runtime: "*"
+    Lifecycle:
+      run: "{artifacts:path}/iot-receiver"

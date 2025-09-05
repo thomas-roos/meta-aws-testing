@@ -1,0 +1,24 @@
+---
+RecipeFormatVersion: "2020-01-25"
+ComponentName: "com.example.IoTSender"
+ComponentVersion: "1.0.0"
+ComponentType: "aws.greengrass.generic"
+ComponentDescription: "IoT Core sender component"
+ComponentPublisher: "Example Publisher"
+ComponentConfiguration:
+  DefaultConfiguration:
+    message_interval: 2
+    accessControl:
+      aws.greengrass.ipc.mqttproxy:
+        "com.example.IoTSender:mqttproxy:1":
+          policyDescription: "Allows publishing to IoT Core"
+          operations:
+            - "aws.greengrass#PublishToIoTCore"
+          resources:
+            - "iot/messages"
+Manifests:
+  - Platform:
+      os: linux
+      runtime: "*"
+    Lifecycle:
+      run: "{artifacts:path}/iot-sender"

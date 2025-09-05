@@ -1,0 +1,23 @@
+---
+RecipeFormatVersion: "2020-01-25"
+ComponentName: "com.example.IPCReceiver"
+ComponentVersion: "1.0.0"
+ComponentType: "aws.greengrass.generic"
+ComponentDescription: "IPC receiver component"
+ComponentPublisher: "Example Publisher"
+ComponentConfiguration:
+  DefaultConfiguration:
+    accessControl:
+      aws.greengrass.ipc.pubsub:
+        "com.example.IPCReceiver:pubsub:1":
+          policyDescription: "Allows subscribing to local topic"
+          operations:
+            - "aws.greengrass#SubscribeToTopic"
+          resources:
+            - "local/messages"
+Manifests:
+  - Platform:
+      os: linux
+      runtime: "*"
+    Lifecycle:
+      run: "{artifacts:path}/ipc-receiver"
