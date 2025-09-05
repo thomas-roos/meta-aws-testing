@@ -13,11 +13,12 @@ SRC_URI = " \
     file://component-recipe.yaml \
 "
 
-S = "${UNPACKDIR}"
+S = "${WORKDIR}"
+
 INSANE_SKIP:${PN}-dbg += "buildpaths"
 
 inherit cmake
-inherit_defer ${@'greengrass-lite-component' if d.getVar('GREENGRASS_VARIANT') == 'lite' else 'greengrass-component'}
+inherit ${@'greengrass-lite-component' if d.getVar('GREENGRASS_VARIANT') == 'lite' else 'greengrass-component'}
 
 do_install:append() {
     if [ "${GREENGRASS_VARIANT}" = "lite" ]; then

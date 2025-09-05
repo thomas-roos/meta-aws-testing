@@ -13,7 +13,8 @@ SRC_URI = " \
     file://component-recipe.yaml \
 "
 
-S = "${UNPACKDIR}"
+S = "${WORKDIR}"
+
 INSANE_SKIP:${PN}-dbg += "buildpaths"
 
 inherit cmake

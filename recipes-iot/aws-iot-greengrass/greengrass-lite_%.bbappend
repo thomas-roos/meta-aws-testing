@@ -1,0 +1,11 @@
+PV = "git"
+
+SRCREV_ggl = "a0b0c57f739ecab2be2dbfa363ab11edc4050df7"
+
+SRCREV_mqtt = "f1827d8b46703f1c5ff05d21b34692d3122c9a04"
+SRCREV_backoff = "f2f3bb2d8310f7cb48baa3ee64b635a5d66f838b"
+SRCREV_sigv4 = "f0409ced6c2c9430f0e972019b7e8f20bbf58f4e"
+SRCREV_sdk = "dbef3a9cefe34469a213a7d0614d2716d5b10d75"
+
+EXTRA_OECMAKE:remove = " -DGGL_LOG_LEVEL=DEBUG"
+EXTRA_OECMAKE:append = " -DGGL_LOG_LEVEL=INFO"
